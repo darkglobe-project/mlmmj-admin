@@ -1,0 +1,28 @@
+<?php
+/**
+ * mlmmj-admin configuration: copy to config.php next to index.php.
+ *
+ * Login: system accounts, checked by saslauthd (the same passwords as
+ * SMTP AUTH). Who may log in, and which lists each user manages, is in
+ * users_file. No password or hash is stored here.
+ */
+return [
+    // Helper command. The PHP-FPM pool of the panel runs as the owner of
+    // the mlmmj spool (normally mail), so the helper is called directly.
+    'helper_cmd' => '/usr/local/bin/mlmmj-admin-helper.py',
+
+    // Session timeout in seconds (default: 1 hour)
+    'session_timeout' => 3600,
+
+    // saslauthd: socket, service name (the PAM service with -a pam) and realm
+    'saslauthd_socket'  => '/run/saslauthd/mux',
+    'saslauthd_service' => 'smtp',
+    'saslauthd_realm'   => '',
+
+    // One line per user: name followed by its lists, "*" for all of them.
+    // Outside the web directory and inside the pool's open_basedir.
+    'users_file' => '/etc/mlmmj-admin/users',
+
+    // Default bounce display window (days)
+    'bounce_display_days' => 30,
+];

@@ -1,0 +1,10 @@
+# /etc/mlmmj-admin/users - who may log in to mlmmj-admin and which lists
+# they manage. One line per user: system account name, then list names,
+# or "*" for every list. A list may appear on several lines.
+# Users not listed here cannot log in, whatever their password.
+#
+# owner: root:mail, mode 640
+
+alice    *
+bob      mylist-namea mylist-nameb
+carol    mylist-nameb
